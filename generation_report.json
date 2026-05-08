@@ -1,0 +1,74 @@
+{
+  "project_name": "bookstore-api",
+  "project_directory": "workspace\\bookstore-api",
+  "generated_at": "2026-05-08T19:57:04.203918",
+  "total_files_written": 8,
+  "total_files_failed": 0,
+  "files": [
+    {
+      "filename": "bookstore-api/requirements.txt",
+      "full_path": "workspace\\bookstore-api\\bookstore-api\\requirements.txt",
+      "size_bytes": 30,
+      "line_count": 2,
+      "status": "success",
+      "written_at": "2026-05-08T19:57:04.116773"
+    },
+    {
+      "filename": "bookstore-api/db/models.py",
+      "full_path": "workspace\\bookstore-api\\bookstore-api\\db\\models.py",
+      "size_bytes": 461,
+      "line_count": 19,
+      "status": "success",
+      "written_at": "2026-05-08T19:57:04.129753"
+    },
+    {
+      "filename": "bookstore-api/models/book.py",
+      "full_path": "workspace\\bookstore-api\\bookstore-api\\models\\book.py",
+      "size_bytes": 614,
+      "line_count": 23,
+      "status": "success",
+      "written_at": "2026-05-08T19:57:04.137625"
+    },
+    {
+      "filename": "bookstore-api/models/author.py",
+      "full_path": "workspace\\bookstore-api\\bookstore-api\\models\\author.py",
+      "size_bytes": 446,
+      "line_count": 16,
+      "status": "success",
+      "written_at": "2026-05-08T19:57:04.149163"
+    },
+    {
+      "filename": "bookstore-api/models/genre.py",
+      "full_path": "workspace\\bookstore-api\\bookstore-api\\models\\genre.py",
+      "size_bytes": 314,
+      "line_count": 14,
+      "status": "success",
+      "written_at": "2026-05-08T19:57:04.162614"
+    },
+    {
+      "filename": "bookstore-api/routes/books.py",
+      "full_path": "workspace\\bookstore-api\\bookstore-api\\routes\\books.py",
+      "size_bytes": 1247,
+      "line_count": 42,
+      "status": "success",
+      "written_at": "2026-05-08T19:57:04.176012"
+    },
+    {
+      "filename": "bookstore-api/routes/authors.py",
+      "full_path": "workspace\\bookstore-api\\bookstore-api\\routes\\authors.py",
+      "size_bytes": 1448,
+      "line_count": 42,
+      "status": "success",
+      "written_at": "2026-05-08T19:57:04.186665"
+    },
+    {
+      "filename": "bookstore-api/tests/test_models.py",
+      "full_path": "workspace\\bookstore-api\\bookstore-api\\tests\\test_models.py",
+      "size_bytes": 563,
+      "line_count": 25,
+      "status": "success",
+      "written_at": "2026-05-08T19:57:04.200975"
+    }
+  ],
+  "failures": []
+}
