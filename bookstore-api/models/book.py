@@ -1,8 +1,7 @@
 
-from typing import List
+import sqlalchemy as sa
 from sqlalchemy import Column, Integer, String
 from sqlalchemy.ext.declarative import declarative_base
-from sqlalchemy.orm import relationship
 
 Base = declarative_base()
 
@@ -11,12 +10,8 @@ class Book(Base):
 
     id = Column(Integer, primary_key=True)
     title = Column(String)
-    description = Column(String)
+    author = Column(String)
+    publication_year = Column(Integer)
 
-    authors = relationship('Author', secondary='book_authors')
-    genres = relationship('Genre', secondary='book_genres')
-
-    def __init__(self, title: str, description: str):
-        self.title = title
-        self.description = description
-
+    def __repr__(self):
+        return f"Book(id={self.id}, title='{self.title}', author='{self.author}', publication_year={self.publication_year})"

@@ -1,41 +1,36 @@
 
-from flask import Blueprint, request, jsonify
-from bookstore_api.models import Book
+from fastapi import APIRouter, Depends
+from bookstore_api.schemas.books import BookSchema
+from bookstore_api.db.books import get_all_books, create_book, update_book, delete_book
 
-books = Blueprint('books', __name__)
+router = APIRouter(prefix="/books")
 
-@books.route('/books', methods=['GET'])
-def get_all_books():
-    books = Book.query.all()
-    return jsonify([book.to_dict() for book in books])
+@router.get("/")
+async def read_books():
+    return {"message": "Read all books"}
 
-@books.route('/books/<int:book_id>', methods=['GET'])
-def get_book(book_id):
-    book = Book.query.get_or_404(book_id)
-    return jsonify(book.to_dict())
+@router.get("/{book_id}")
+async def read_book(book_id: int):
+    book = await get_all_books().get(book_id)
+    if not book:
+        return {"message": "Book not found"}
+    return BookSchema.from_orm(book).dict()
 
-@books.route('/books', methods=['POST'])
-def create_book():
-    data = request.get_json()
-    new_book = Book(title=data['title'], author=data['author'])
-    db.session.add(new_book)
-    db.session.commit()
-    return jsonify(new_book.to_dict()), 201
+@router.post("/")
+async def create_book_request(body: BookSchema):
+    book = await create_book(body)
+    return {"message": f"Book created with ID {book.id}"}
 
-@books.route('/books/<int:book_id>', methods=['PUT'])
-def update_book(book_id):
-    book = Book.query.get_or_404(book_id)
-    data = request.get_json()
-    if 'title' in data:
-        book.title = data['title']
-    if 'author' in data:
-        book.author = data['author']
-    db.session.commit()
-    return jsonify(book.to_dict())
+@router.put("/{book_id}")
+async def update_book_request(book_id: int, body: BookSchema):
+    if not (await get_all_books()).get(book_id):
+        return {"message": "Book not found"}
+    await update_book(book_id, body)
+    return {"message": f"Book updated with ID {book_id}"}
 
-@books.route('/books/<int:book_id>', methods=['DELETE'])
-def delete_book(book_id):
-    book = Book.query.get_or_404(book_id)
-    db.session.delete(book)
-    db.session.commit()
-    return '', 204
+@router.delete("/{book_id}")
+async def delete_book_request(book_id: int):
+    if not (await get_all_books()).get(book_id):
+        return {"message": "Book not found"}
+    await delete_book(book_id)
+    return {"message": f"Book deleted with ID {book_id}"}
